@@ -42,12 +42,13 @@ def stream_logs():
     
     instance_id = request.args.get("instance_id", "gpu-1")
     logs = logs_by_instance.get(instance_id)
+    print(logs)
     if logs is None:
         return jsonify(error="Instance not found"), 404
 
     def generate():
         for index, log in enumerate(logs):
             time.sleep(2)
-            yield json.dumps(log) + "\n"
+            yield json.dumps({"data": log}) + "\n"
 
     return Response(generate(), mimetype="text/event-stream")
