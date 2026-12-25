@@ -10,12 +10,16 @@ LOG_FILE = Path(__file__).with_name("logs.json")
 PAGE_SIZE = 10
 
 
-@app.get("/<instance_id>")
-def get_logs(instance_id):
+@app.get("/")
+def get_logs():
     page = int(request.args.get("page", "1"))
+    instance_id = request.args.get("instance_id", "gpu-1")
 
     with LOG_FILE.open(encoding="utf-8") as file:
         logs_by_instance = json.load(file)
+        
+    if instance_id == "":
+        instance_id = "gpu-1"
 
     logs = logs_by_instance.get(instance_id)
     if logs is None:
@@ -31,11 +35,12 @@ def get_logs(instance_id):
         total=len(logs),
     )
 
-@app.get("/logs/<instance_id>/stream")
-def stream_logs(instance_id):
+@app.get("/stream")
+def stream_logs():
     with LOG_FILE.open(encoding="utf-8") as file:
         logs_by_instance = json.load(file)
-
+    
+    instance_id = request.args.get("instance_id", "gpu-1")
     logs = logs_by_instance.get(instance_id)
     if logs is None:
         return jsonify(error="Instance not found"), 404
