@@ -49,6 +49,6 @@ def stream_logs():
     def generate():
         for index, log in enumerate(logs):
             time.sleep(2)
-            yield json.dumps({"data": log}) + "\n"
+            yield json.dumps(f"data: {json.dumps(log)}\n\n") + "\n"
 
     return Response(generate(), mimetype="text/event-stream")
