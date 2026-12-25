@@ -10,7 +10,7 @@ LOG_FILE = Path(__file__).with_name("logs.json")
 PAGE_SIZE = 10
 
 
-@app.get("/logs/<instance_id>")
+@app.get("/<instance_id>")
 def get_logs(instance_id):
     page = int(request.args.get("page", "1"))
 
